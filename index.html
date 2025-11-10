@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI-Based Smart Waste Classifier</title>
+
+  <!-- ✅ Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body class="bg-green-50 text-gray-800 font-sans">
+
+  <!-- ✅ NAVBAR -->
+  <nav class="bg-green-700 text-white py-4 px-6 flex justify-between items-center shadow-md fixed top-0 left-0 w-full z-50">
+    <h1 class="text-xl font-bold">♻️ Smart Waste Classifier</h1>
+    <div class="space-x-4">
+      <a href="#about" class="hover:text-green-200">About</a>
+      <a href="#demo" class="hover:text-green-200">Demo</a>
+      <a href="#sdgs" class="hover:text-green-200">SDGs</a>
+    </div>
+  </nav>
+
+  <div class="mt-20"></div>
+
+  <!-- ✅ HERO -->
+  <section class="text-center py-12 bg-gradient-to-b from-green-100 to-green-50">
+    <h2 class="text-3xl font-bold text-green-800">AI-Based Smart Waste Classification System</h2>
+    <p class="mt-4 text-lg text-gray-700 max-w-2xl mx-auto">
+      Harnessing Artificial Intelligence and Green Technology to automate waste segregation 
+      for a cleaner, sustainable future.
+    </p>
+  </section>
+
+  <!-- ✅ ABOUT -->
+  <!-- ✅ ABOUT -->
+<section id="about" class="py-12 px-6 max-w-5xl mx-auto">
+  <h3 class="text-3xl font-bold text-green-800 mb-6 text-center">About the Project</h3>
+
+  <p class="text-gray-700 leading-relaxed mb-6 text-justify">
+    The <b>AI-Based Smart Waste Classifier</b> is a web application that uses
+    <b>Artificial Intelligence (AI)</b> and <b>Computer Vision</b> to automatically identify and classify
+    waste as <b>Biodegradable</b> or <b>Non-Biodegradable</b> in real time using a webcam.
+  </p>
+
+  <p class="text-gray-700 leading-relaxed mb-6 text-justify">
+    It is developed using <b>Google Teachable Machine</b>, <b>TensorFlow.js</b>, and <b>Tailwind CSS</b> 
+    to create an interactive and user-friendly green technology solution.
+  </p>
+
+  <h4 class="text-2xl font-semibold text-green-700 mt-8 mb-2">🧠 How It Works</h4>
+  <ul class="list-disc list-inside text-gray-700 leading-relaxed mb-6">
+    <li>The AI model is trained using Google Teachable Machine with images of biodegradable and non-biodegradable waste.</li>
+    <li>When the user activates the classifier, the webcam captures live video.</li>
+    <li>The trained AI model analyzes the live feed and predicts the waste type instantly.</li>
+    <li>The result is displayed on-screen with color indicators:
+      <ul class="list-inside list-disc ml-6 mt-2">
+        <li>🟢 <b>Green</b> – Biodegradable Waste</li>
+        <li>🔴 <b>Red</b> – Non-Biodegradable Waste</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h4 class="text-2xl font-semibold text-green-700 mt-8 mb-2">🌍 Supported Sustainable Development Goals (SDGs)</h4>
+  <ul class="list-disc list-inside text-gray-700 leading-relaxed mb-6">
+    <li><b>SDG 11: Sustainable Cities and Communities</b> → Promotes cleaner, smarter waste management systems.</li>
+    <li><b>SDG 12: Responsible Consumption and Production</b> → Encourages recycling and waste segregation at the source.</li>
+    <li><b>SDG 13: Climate Action</b> → Helps reduce pollution and landfill emissions through better waste sorting.</li>
+  </ul>
+
+  <h4 class="text-2xl font-semibold text-green-700 mt-8 mb-2">⚙️ Technologies Used</h4>
+  <ul class="list-disc list-inside text-gray-700 leading-relaxed mb-6">
+    <li><b>Frontend:</b> HTML, Tailwind CSS, JavaScript</li>
+    <li><b>Machine Learning:</b> Google Teachable Machine</li>
+    <li><b>Framework:</b> TensorFlow.js for browser-based AI inference</li>
+    <li><b>Deployment:</b> Localhost (VS Code Live Server)</li>
+  </ul>
+
+  <h4 class="text-2xl font-semibold text-green-700 mt-8 mb-2">💡 Impact</h4>
+  <p class="text-gray-700 leading-relaxed text-justify">
+    This system encourages <b>eco-friendly practices</b> and helps raise awareness about <b>waste segregation</b>.
+    It demonstrates how <b>AI</b> and <b>Green Technology</b> can be combined to support <b>sustainability</b> 
+    and contribute to a cleaner, healthier environment.
+  </p>
+</section>
+
+
+  <!-- ✅ DEMO -->
+  <section id="demo" class="py-12 bg-white text-center shadow-inner">
+    <h3 class="text-2xl font-bold text-green-800 mb-6">Live Waste Classification Demo</h3>
+    <p class="text-gray-600 mb-6">Click below to allow camera access and start the AI classifier.</p>
+
+    <!-- Buttons -->
+    <div class="flex flex-col gap-4 items-center">
+      <button onclick="requestCameraPermission()" 
+        class="bg-yellow-500 hover:bg-yellow-600 text-white px-6 py-2 rounded-lg font-medium shadow-md">
+        Grant Camera Access
+      </button>
+
+      <button onclick="openModal('classifier')" 
+        class="bg-green-700 hover:bg-green-800 text-white px-6 py-3 rounded-lg font-medium shadow-lg">
+        Start Classifier
+      </button>
+    </div>
+
+    <div id="webcam-container" class="flex justify-center mt-8">
+      <div id="placeholder" class="text-gray-500">Camera will appear here after activation.</div>
+    </div>
+
+    <div id="result" class="text-xl font-semibold text-green-700 mt-6"></div>
+  </section>
+
+  <!-- ✅ SDGs -->
+  <section id="sdgs" class="py-12 bg-green-100 text-center">
+    <h3 class="text-2xl font-bold text-green-800 mb-6">Supported Sustainable Development Goals</h3>
+
+    <div class="flex flex-wrap justify-center gap-6">
+      <div onclick="openModal('sdg11')" class="bg-white shadow-md rounded-lg p-6 w-64 hover:scale-105 transition-transform cursor-pointer">
+        <img src="https://sdgs.un.org/sites/default/files/goals/E_SDG_Icons-11.jpg" class="w-20 mx-auto mb-4">
+        <p class="font-semibold">SDG 11: Sustainable Cities & Communities</p>
+      </div>
+
+      <div onclick="openModal('sdg12')" class="bg-white shadow-md rounded-lg p-6 w-64 hover:scale-105 transition-transform cursor-pointer">
+        <img src="https://sdgs.un.org/sites/default/files/goals/E_SDG_Icons-12.jpg" class="w-20 mx-auto mb-4">
+        <p class="font-semibold">SDG 12: Responsible Consumption & Production</p>
+      </div>
+
+      <div onclick="openModal('sdg13')" class="bg-white shadow-md rounded-lg p-6 w-64 hover:scale-105 transition-transform cursor-pointer">
+        <img src="https://sdgs.un.org/sites/default/files/goals/E_SDG_Icons-13.jpg" class="w-20 mx-auto mb-4">
+        <p class="font-semibold">SDG 13: Climate Action</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ✅ MODAL -->
+<div id="modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center z-50">
+  <div class="bg-white p-8 rounded-xl shadow-2xl max-w-2xl w-11/12 max-h-[80vh] overflow-y-auto text-center relative">
+    <button onclick="closeModal()" class="absolute top-2 right-4 text-gray-500 text-2xl">&times;</button>
+    <h3 id="modal-title" class="text-2xl font-bold text-green-800 mb-4"></h3>
+    <div id="modal-content" class="text-gray-700 text-left leading-relaxed"></div>
+    <div id="modal-action" class="mt-6"></div>
+  </div>
+</div>
+
+
+  <!-- ✅ FOOTER -->
+  <footer class="bg-green-700 text-white text-center py-4 mt-12">
+    <p>© 2025 Green Tech Project | Designed by Your Name</p>
+  </footer>
+
+  <!-- ✅ TensorFlow + TeachableMachine Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@3.18.0/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8/dist/teachablemachine-image.min.js"></script>
+
+  <!-- ✅ Main Script -->
+  <script>
+    const URL = "https://teachablemachine.withgoogle.com/models/4PGAYSF07/";
+
+    let model, webcam, maxPredictions;
+
+    async function requestCameraPermission() {
+      try {
+        await navigator.mediaDevices.getUserMedia({ video: true });
+        alert("✅ Camera permission granted! Now click 'Start Classifier → Activate Classifier'.");
+      } catch (err) {
+        alert("⚠️ Please allow camera access in your browser settings.");
+      }
+    }
+
+    function openModal(type) {
+  const modal = document.getElementById('modal');
+  const title = document.getElementById('modal-title');
+  const content = document.getElementById('modal-content');
+  const action = document.getElementById('modal-action');
+
+  modal.classList.remove('hidden');
+  action.innerHTML = "";
+
+  // Classifier Modal
+  if (type === 'classifier') {
+    title.innerText = 'AI Waste Classifier';
+    content.innerText =
+      'This AI model detects whether waste is biodegradable or non-biodegradable using your webcam. Click below to activate.';
+    action.innerHTML =
+      `<button onclick="startClassifier()" class="bg-green-700 hover:bg-green-800 text-white px-5 py-2 mt-4 rounded-lg">Activate Classifier</button>`;
+  }
+
+  // SDG 11
+  else if (type === 'sdg11') {
+    title.innerText = 'SDG 11: Sustainable Cities & Communities';
+    content.innerHTML = `
+      <p class="text-gray-700 text-justify leading-relaxed">
+        <b>SDG 11</b>, one of the 17 Sustainable Development Goals established by the United Nations, 
+        focuses on making cities and human settlements inclusive, safe, resilient, and sustainable. 
+        As urbanization accelerates worldwide, more than half of the global population now lives in cities, 
+        creating opportunities for growth but also challenges such as pollution, waste generation, and inadequate infrastructure. 
+        Sustainable urban development aims to balance economic progress with environmental protection and improved quality of life.
+      </p>
+      <p class="text-gray-700 text-justify leading-relaxed mt-3">
+        Effective <b>waste management</b> is a vital part of achieving sustainable cities. 
+        Unsegregated waste leads to air, water, and soil pollution, posing serious threats to public health and ecosystems. 
+        Proper segregation at the source allows for efficient recycling and composting, minimizing landfill dependency. 
+        This is where innovation and technology become key enablers of sustainability.
+      </p>
+      <p class="text-gray-700 text-justify leading-relaxed mt-3">
+        The <b>AI-Based Smart Waste Classifier</b> directly supports SDG 11 by introducing an intelligent and automated solution for waste segregation. 
+        Using Artificial Intelligence and Computer Vision, the system identifies waste in real time as biodegradable or non-biodegradable, 
+        helping individuals, institutions, and communities manage waste responsibly. 
+        Smart segregation ensures that recyclable materials are reused efficiently while reducing landfill volumes and harmful emissions.
+      </p>
+      <p class="text-gray-700 text-justify leading-relaxed mt-3">
+        Moreover, automation minimizes manual waste handling, improving the safety of sanitation workers. 
+        The project aligns with SDG 11’s mission to promote innovation, sustainable infrastructure, and cleaner urban spaces. 
+        Integrating such AI tools within <b>smart city initiatives</b> can help municipalities optimize waste collection and monitoring systems.
+      </p>
+      <p class="text-gray-700 text-justify leading-relaxed mt-3">
+        By encouraging technological adoption in waste management, this project contributes to greener, healthier, and more livable cities. 
+        It highlights how <b>digital innovation</b> can address real-world environmental challenges, fostering awareness about sustainable practices and responsible urban living. 
+        Overall, the <b>AI-Based Smart Waste Classifier</b> represents a practical step toward realizing SDG 11’s vision of cities that are clean, efficient, and environmentally conscious—supporting a sustainable future for generations to come.
+      </p>
+    `;
+  }
+
+  // SDG 12
+  else if (type === 'sdg12') {
+    title.innerText = 'SDG 12: Responsible Consumption & Production';
+    content.innerHTML = `
+      <p class="text-gray-700 text-justify leading-relaxed">
+        <b>SDG 12</b> aims to ensure sustainable consumption and production patterns across the globe. 
+        It encourages industries, governments, and individuals to use resources efficiently, minimize waste, 
+        and adopt eco-friendly practices that reduce the strain on natural systems.
+      </p>
+      <p class="text-gray-700 text-justify leading-relaxed mt-3">
+        Unsustainable production and careless disposal habits have led to rising levels of pollution and waste. 
+        SDG 12 calls for action to change how goods are manufactured, consumed, and discarded, 
+        emphasizing the importance of recycling, reuse, and responsible waste management.
+      </p>
+      <p class="text-gray-700 text-justify leading-relaxed mt-3">
+        The <b>AI-Based Smart Waste Classifier</b> supports SDG 12 by providing an automated and intelligent way to segregate waste 
+        into biodegradable and non-biodegradable categories. This helps ensure that recyclable materials are properly processed 
+        and that organic waste can be composted instead of ending up in landfills.
+      </p>
+      <p class="text-gray-700 text-justify leading-relaxed mt-3">
+        By using <b>Artificial Intelligence</b> and <b>Machine Learning</b>, the system promotes awareness about responsible consumption, 
+        reduces human error in waste segregation, and encourages individuals to participate in sustainable practices. 
+        It demonstrates how technology can make everyday actions more environmentally conscious.
+      </p>
+      <p class="text-gray-700 text-justify leading-relaxed mt-3">
+        Overall, this project contributes to the mission of SDG 12 by reducing unnecessary waste, 
+        conserving natural resources, and promoting a circular economy where materials are reused rather than discarded. 
+        Through intelligent automation, it encourages a culture of sustainability and mindful living.
+      </p>
+    `;
+  }
+
+  // SDG 13
+  else if (type === 'sdg13') {
+    title.innerText = 'SDG 13: Climate Action';
+    content.innerHTML = `
+      <p class="text-gray-700 text-justify leading-relaxed">
+        <b>SDG 13</b> calls for urgent action to combat climate change and its impacts. 
+        It highlights the need to reduce greenhouse-gas emissions, improve environmental awareness, 
+        and build resilience to climate-related hazards affecting communities worldwide.
+      </p>
+      <p class="text-gray-700 text-justify leading-relaxed mt-3">
+        Climate change is closely linked to waste management — decomposing waste in landfills produces methane, 
+        a potent greenhouse gas that accelerates global warming. 
+        Effective segregation and recycling can significantly reduce these emissions.
+      </p>
+      <p class="text-gray-700 text-justify leading-relaxed mt-3">
+        The <b>AI-Based Smart Waste Classifier</b> contributes to SDG 13 by promoting smarter, cleaner waste practices. 
+        By identifying and separating biodegradable waste from non-biodegradable waste, 
+        it enables eco-friendly disposal methods like composting, which reduce methane emissions and soil pollution.
+      </p>
+      <p class="text-gray-700 text-justify leading-relaxed mt-3">
+        This project demonstrates how <b>AI and Green Technology</b> can be used to address environmental challenges directly. 
+        It encourages individuals to adopt sustainable habits and supports larger efforts to mitigate the effects of climate change.
+      </p>
+      <p class="text-gray-700 text-justify leading-relaxed mt-3">
+        In the long run, initiatives like this help create a positive chain reaction — cleaner air, 
+        reduced carbon footprint, and a more sustainable ecosystem for future generations. 
+        The Smart Waste Classifier embodies the essence of SDG 13 by taking meaningful steps toward a cleaner planet through technological innovation.
+      </p>
+    `;
+  }
+}
+
+
+
+    function closeModal() {
+      document.getElementById('modal').classList.add('hidden');
+    }
+
+    async function startClassifier() {
+      closeModal();
+      await init();
+    }
+
+    async function init() {
+      try {
+        const modelURL = URL + "model.json";
+        const metadataURL = URL + "metadata.json";
+        model = await tmImage.load(modelURL, metadataURL);
+        maxPredictions = model.getTotalClasses();
+
+        webcam = new tmImage.Webcam(300, 300, true);
+        await webcam.setup({ facingMode: "environment" });
+        await webcam.play();
+        window.requestAnimationFrame(loop);
+
+        const webcamContainer = document.getElementById("webcam-container");
+        webcamContainer.innerHTML = "";
+        webcamContainer.appendChild(webcam.canvas);
+      } catch (error) {
+        alert("⚠️ Error starting webcam or loading model: " + error.message);
+        console.error(error);
+      }
+    }
+
+    async function loop() {
+      webcam.update();
+      await predict();
+      window.requestAnimationFrame(loop);
+    }
+
+    async function predict() {
+  const prediction = await model.predict(webcam.canvas);
+  let highest = { className: '', probability: 0 };
+  prediction.forEach(p => {
+    if (p.probability > highest.probability) highest = p;
+  });
+
+  const resultDiv = document.getElementById("result");
+  const label = highest.className.toLowerCase();
+
+  if (label.includes("bio")) {
+    resultDiv.style.backgroundColor = "#d9f99d";
+    resultDiv.style.color = "#14532d";
+    resultDiv.innerHTML = `<p class="text-2xl font-bold">Biodegradable Waste</p>`;
+  } else {
+    resultDiv.style.backgroundColor = "#fecaca";
+    resultDiv.style.color = "#7f1d1d";
+    resultDiv.innerHTML = `<p class="text-2xl font-bold">Non-Biodegradable Waste</p>`;
+  }
+}
+
+  </script>
+</body>
+</html>
